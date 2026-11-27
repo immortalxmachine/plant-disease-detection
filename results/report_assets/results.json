@@ -1,0 +1,234 @@
+{
+  "best_epoch": 15,
+  "best_val_acc": 0.9964796024021536,
+  "final_train_acc": 0.9922779922779924,
+  "final_val_loss": 0.5062668162563322,
+  "mean_gap_pp": 0.7882386690021608,
+  "per_class": {
+    "pepper_bacterial_spot": {
+      "precision": 1.0,
+      "recall": 0.9923,
+      "f1-score": 0.9961,
+      "support": 518.0
+    },
+    "pepper_healthy": {
+      "precision": 0.9917,
+      "recall": 0.9983,
+      "f1-score": 0.995,
+      "support": 602.0
+    },
+    "potato_early_blight": {
+      "precision": 0.9981,
+      "recall": 0.9943,
+      "f1-score": 0.9962,
+      "support": 530.0
+    },
+    "potato_healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 365.0
+    },
+    "potato_late_blight": {
+      "precision": 0.9869,
+      "recall": 0.9981,
+      "f1-score": 0.9925,
+      "support": 528.0
+    },
+    "tomato_early_blight": {
+      "precision": 0.9924,
+      "recall": 1.0,
+      "f1-score": 0.9962,
+      "support": 521.0
+    },
+    "tomato_healthy": {
+      "precision": 0.9967,
+      "recall": 0.9934,
+      "f1-score": 0.9951,
+      "support": 608.0
+    },
+    "tomato_late_blight": {
+      "precision": 0.9984,
+      "recall": 0.9892,
+      "f1-score": 0.9938,
+      "support": 649.0
+    },
+    "tomato_leaf_mold": {
+      "precision": 0.9961,
+      "recall": 0.9961,
+      "f1-score": 0.9961,
+      "support": 508.0
+    }
+  },
+  "n_errors": 22,
+  "error_pairs": [
+    {
+      "true": "tomato_late_blight",
+      "pred": "potato_late_blight",
+      "n": 6
+    },
+    {
+      "true": "tomato_healthy",
+      "pred": "pepper_healthy",
+      "n": 4
+    },
+    {
+      "true": "potato_early_blight",
+      "pred": "tomato_early_blight",
+      "n": 2
+    },
+    {
+      "true": "pepper_bacterial_spot",
+      "pred": "pepper_healthy",
+      "n": 1
+    },
+    {
+      "true": "pepper_bacterial_spot",
+      "pred": "potato_early_blight",
+      "n": 1
+    },
+    {
+      "true": "pepper_bacterial_spot",
+      "pred": "tomato_early_blight",
+      "n": 1
+    },
+    {
+      "true": "pepper_bacterial_spot",
+      "pred": "tomato_healthy",
+      "n": 1
+    },
+    {
+      "true": "pepper_healthy",
+      "pred": "tomato_healthy",
+      "n": 1
+    },
+    {
+      "true": "potato_early_blight",
+      "pred": "tomato_leaf_mold",
+      "n": 1
+    },
+    {
+      "true": "potato_late_blight",
+      "pred": "tomato_late_blight",
+      "n": 1
+    },
+    {
+      "true": "tomato_late_blight",
+      "pred": "tomato_leaf_mold",
+      "n": 1
+    },
+    {
+      "true": "tomato_leaf_mold",
+      "pred": "potato_late_blight",
+      "n": 1
+    },
+    {
+      "true": "tomato_leaf_mold",
+      "pred": "tomato_early_blight",
+      "n": 1
+    }
+  ],
+  "auc": {
+    "pepper_bacterial_spot": 0.999987,
+    "pepper_healthy": 0.999995,
+    "potato_early_blight": 0.999971,
+    "potato_healthy": 1.0,
+    "potato_late_blight": 0.999995,
+    "tomato_early_blight": 0.999995,
+    "tomato_healthy": 0.999984,
+    "tomato_late_blight": 0.99999,
+    "tomato_leaf_mold": 0.999992
+  },
+  "ap": {
+    "pepper_bacterial_spot": 0.99989,
+    "pepper_healthy": 0.999967,
+    "potato_early_blight": 0.999777,
+    "potato_healthy": 1.0,
+    "potato_late_blight": 0.999961,
+    "tomato_early_blight": 0.999956,
+    "tomato_healthy": 0.999894,
+    "tomato_late_blight": 0.999935,
+    "tomato_leaf_mold": 0.99993
+  },
+  "macro_auc": 0.9999898427851064,
+  "ece": 0.08614161055165558,
+  "mean_conf_correct": 0.9121627807617188,
+  "mean_conf_wrong": 0.5481216907501221,
+  "risk_at_cov_99": 0.0008368200836820217,
+  "risk_at_cov_95": 0.0,
+  "risk_at_cov_90": 0.0,
+  "ablation": {
+    "Full multimodal (image + true env)": 0.9954441913439636,
+    "Env clamped to dataset mean": 0.9393249119900601,
+    "Env shuffled across the test set": 0.7829778422033548,
+    "Env fixed at 25 C / 60% RH": 0.8486229032926071,
+    "Environment only (logistic reg., no image)": 0.5889418098985297,
+    "Image-only CNN baseline (separate model)": 0.9942016980741354
+  },
+  "env_only_acc": 0.5889418098985297,
+  "env_delta_per_class_pp": {
+    "pepper_bacterial_spot": 0.0,
+    "pepper_healthy": 0.664,
+    "potato_early_blight": 0.0,
+    "potato_healthy": 0.0,
+    "potato_late_blight": 18.182,
+    "tomato_early_blight": 1.536,
+    "tomato_healthy": 0.0,
+    "tomato_late_blight": 24.499,
+    "tomato_leaf_mold": 0.787
+  },
+  "sweep_flip_fraction": {
+    "potato_late_blight": 0.6096,
+    "tomato_late_blight": 0.7354
+  },
+  "baseline_paired_acc": 0.9942016980741354,
+  "mcnemar": {
+    "n01": 13,
+    "n10": 7,
+    "chi2": 1.25,
+    "p": 0.26317596435546875
+  },
+  "bootstrap_delta_ci_pp": [
+    -0.062124663491403,
+    0.3106233174570372
+  ],
+  "bootstrap_acc_ci": [
+    0.9935804514392214,
+    0.9973079312487058
+  ],
+  "params": {
+    "EfficientNet-B0 backbone": 4007548,
+    "Image projection (1280->512)": 656896,
+    "Environmental MLP (2->64->32)": 2464,
+    "Fusion head (544->256->128->9)": 174345
+  },
+  "params_total": 4841253,
+  "env_branch_param_share_pct": 0.05089591475595265,
+  "latency_ms_median": 15.94660000409931,
+  "latency_ms_p95": 20.323320018360388,
+  "batch_throughput_img_per_s": 34.76556099300673,
+  "model_file_mb": 19.699465,
+  "test_accuracy": 0.9954441913439636,
+  "macro_f1": 0.9956608976753295,
+  "weighted_f1": 0.9954452536718491,
+  "macro_precision": 0.9955927806457703,
+  "macro_recall": 0.9957511962633193,
+  "cohen_kappa": 0.9948617263763616,
+  "mcc": 0.9948648061969178,
+  "test_log_loss": 0.10134586524890109,
+  "top2_accuracy": 0.9987575067301718,
+  "top3_accuracy": 0.999792917788362,
+  "n_test": 4829,
+  "inference_meta": {
+    "n_test": 4829,
+    "wall_seconds": 138.90182876586914,
+    "img_per_sec": 34.76556099300673,
+    "ms_per_image": 28.76409790140177,
+    "device": "cpu",
+    "ckpt_epoch": 15,
+    "ckpt_val_acc": 0.9964796024021536,
+    "ckpt_val_loss": 0.5073939892514494,
+    "torch": "2.11.0+cpu",
+    "threads": 16
+  }
+}

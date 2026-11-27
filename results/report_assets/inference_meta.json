@@ -1,0 +1,12 @@
+{
+  "n_test": 4829,
+  "wall_seconds": 138.90182876586914,
+  "img_per_sec": 34.76556099300673,
+  "ms_per_image": 28.76409790140177,
+  "device": "cpu",
+  "ckpt_epoch": 15,
+  "ckpt_val_acc": 0.9964796024021536,
+  "ckpt_val_loss": 0.5073939892514494,
+  "torch": "2.11.0+cpu",
+  "threads": 16
+}

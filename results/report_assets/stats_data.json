@@ -1,0 +1,249 @@
+{
+  "counts_by_split": {
+    "Train": {
+      "pepper_bacterial_spot": 2414,
+      "pepper_healthy": 2810,
+      "potato_early_blight": 2472,
+      "potato_healthy": 1702,
+      "potato_late_blight": 2465,
+      "tomato_early_blight": 2435,
+      "tomato_healthy": 2837,
+      "tomato_late_blight": 3026,
+      "tomato_leaf_mold": 2372
+    },
+    "Validation": {
+      "pepper_bacterial_spot": 517,
+      "pepper_healthy": 602,
+      "potato_early_blight": 530,
+      "potato_healthy": 365,
+      "potato_late_blight": 528,
+      "tomato_early_blight": 522,
+      "tomato_healthy": 608,
+      "tomato_late_blight": 648,
+      "tomato_leaf_mold": 509
+    },
+    "Test": {
+      "pepper_bacterial_spot": 518,
+      "pepper_healthy": 602,
+      "potato_early_blight": 530,
+      "potato_healthy": 365,
+      "potato_late_blight": 528,
+      "tomato_early_blight": 521,
+      "tomato_healthy": 608,
+      "tomato_late_blight": 649,
+      "tomato_leaf_mold": 508
+    }
+  },
+  "imbalance_ratio": 1.777549342105263,
+  "bhattacharyya": {
+    "pepper_bacterial_spot|pepper_healthy": 1.73,
+    "pepper_bacterial_spot|potato_early_blight": 0.22,
+    "pepper_bacterial_spot|potato_healthy": 2.009,
+    "pepper_bacterial_spot|potato_late_blight": 4.664,
+    "pepper_bacterial_spot|tomato_early_blight": 0.507,
+    "pepper_bacterial_spot|tomato_healthy": 1.674,
+    "pepper_bacterial_spot|tomato_late_blight": 4.282,
+    "pepper_bacterial_spot|tomato_leaf_mold": 1.397,
+    "pepper_healthy|potato_early_blight": 2.287,
+    "pepper_healthy|potato_healthy": 0.054,
+    "pepper_healthy|potato_late_blight": 3.979,
+    "pepper_healthy|tomato_early_blight": 3.317,
+    "pepper_healthy|tomato_healthy": 0.0,
+    "pepper_healthy|tomato_late_blight": 4.783,
+    "pepper_healthy|tomato_leaf_mold": 3.336,
+    "potato_early_blight|potato_healthy": 2.639,
+    "potato_early_blight|potato_late_blight": 4.925,
+    "potato_early_blight|tomato_early_blight": 0.137,
+    "potato_early_blight|tomato_healthy": 2.212,
+    "potato_early_blight|tomato_late_blight": 4.389,
+    "potato_early_blight|tomato_leaf_mold": 1.718,
+    "potato_healthy|potato_late_blight": 3.388,
+    "potato_healthy|tomato_early_blight": 3.695,
+    "potato_healthy|tomato_healthy": 0.055,
+    "potato_healthy|tomato_late_blight": 4.273,
+    "potato_healthy|tomato_leaf_mold": 3.219,
+    "potato_late_blight|tomato_early_blight": 5.954,
+    "potato_late_blight|tomato_healthy": 3.95,
+    "potato_late_blight|tomato_late_blight": 0.504,
+    "potato_late_blight|tomato_leaf_mold": 2.039,
+    "tomato_early_blight|tomato_healthy": 3.202,
+    "tomato_early_blight|tomato_late_blight": 5.059,
+    "tomato_early_blight|tomato_leaf_mold": 2.056,
+    "tomato_healthy|tomato_late_blight": 4.697,
+    "tomato_healthy|tomato_leaf_mold": 3.241,
+    "tomato_late_blight|tomato_leaf_mold": 1.118
+  },
+  "generator_fidelity": {
+    "pepper_bacterial_spot": {
+      "temp_spec": [
+        27.0,
+        1.5
+      ],
+      "temp_emp": [
+        26.99,
+        1.49
+      ],
+      "hum_spec": [
+        82.0,
+        6.0
+      ],
+      "hum_emp": [
+        81.96,
+        6.04
+      ]
+    },
+    "pepper_healthy": {
+      "temp_spec": [
+        24.0,
+        3.0
+      ],
+      "temp_emp": [
+        24.05,
+        3.06
+      ],
+      "hum_spec": [
+        55.0,
+        10.0
+      ],
+      "hum_emp": [
+        55.02,
+        9.84
+      ]
+    },
+    "potato_early_blight": {
+      "temp_spec": [
+        29.0,
+        2.0
+      ],
+      "temp_emp": [
+        29.03,
+        2.04
+      ],
+      "hum_spec": [
+        85.0,
+        6.0
+      ],
+      "hum_emp": [
+        85.08,
+        5.85
+      ]
+    },
+    "potato_healthy": {
+      "temp_spec": [
+        22.0,
+        3.0
+      ],
+      "temp_emp": [
+        22.04,
+        3.09
+      ],
+      "hum_spec": [
+        55.0,
+        10.0
+      ],
+      "hum_emp": [
+        54.93,
+        10.13
+      ]
+    },
+    "potato_late_blight": {
+      "temp_spec": [
+        15.0,
+        2.5
+      ],
+      "temp_emp": [
+        14.96,
+        2.48
+      ],
+      "hum_spec": [
+        90.0,
+        5.0
+      ],
+      "hum_emp": [
+        89.85,
+        4.81
+      ]
+    },
+    "tomato_early_blight": {
+      "temp_spec": [
+        29.0,
+        1.5
+      ],
+      "temp_emp": [
+        28.98,
+        1.48
+      ],
+      "hum_spec": [
+        90.0,
+        5.0
+      ],
+      "hum_emp": [
+        89.96,
+        4.88
+      ]
+    },
+    "tomato_healthy": {
+      "temp_spec": [
+        24.0,
+        3.0
+      ],
+      "temp_emp": [
+        24.07,
+        3.05
+      ],
+      "hum_spec": [
+        55.0,
+        10.0
+      ],
+      "hum_emp": [
+        55.12,
+        10.02
+      ]
+    },
+    "tomato_late_blight": {
+      "temp_spec": [
+        18.0,
+        2.0
+      ],
+      "temp_emp": [
+        18.04,
+        2.01
+      ],
+      "hum_spec": [
+        95.0,
+        3.0
+      ],
+      "hum_emp": [
+        94.91,
+        2.91
+      ]
+    },
+    "tomato_leaf_mold": {
+      "temp_spec": [
+        23.0,
+        1.5
+      ],
+      "temp_emp": [
+        23.01,
+        1.48
+      ],
+      "hum_spec": [
+        92.0,
+        4.0
+      ],
+      "hum_emp": [
+        91.95,
+        4.02
+      ]
+    }
+  },
+  "image_audit": {
+    "median_w": 256.0,
+    "median_h": 256.0,
+    "median_ar": 1.0,
+    "median_kb": 17.4130859375,
+    "pct_square": 97.96296296296296,
+    "pct_ge_224": 100.0,
+    "n_sampled": 1080
+  }
+}

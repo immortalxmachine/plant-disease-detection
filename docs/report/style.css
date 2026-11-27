@@ -1,0 +1,281 @@
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+}
+
+:root {
+  --ink: #14231b;
+  --body: #22302a;
+  --muted: #5c6b63;
+  --rule: #d8e0da;
+  --green-dark: #0f3d25;
+  --green: #1a5c38;
+  --green-mid: #2d8653;
+  --green-pale: #eef5f0;
+  --amber: #b5651d;
+  --amber-pale: #fdf4e8;
+  --red: #a5301f;
+  --red-pale: #fdeeeb;
+  --blue: #23648f;
+  --blue-pale: #eef4f9;
+  --paper: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: "Georgia", "DejaVu Serif", serif;
+  font-size: 10.4pt;
+  line-height: 1.62;
+  color: var(--body);
+  background: var(--paper);
+  margin: 0;
+  hyphens: auto;
+  text-align: justify;
+}
+
+/* ── running heads ─────────────────────────────────────────────────────── */
+.chapter { page-break-before: always; }
+
+/* ── part opener ───────────────────────────────────────────────────────── */
+.part-page {
+  page-break-before: always;
+  page-break-after: always;
+  width: 100%;
+  height: 255mm;
+  display: flex;
+  flex-direction: column;
+  background: var(--green-dark);
+  color: #eaf3ed;
+  margin: 0;
+  padding: 96mm 18mm 0 18mm;
+  text-align: left;
+  overflow: hidden;
+}
+.part-num {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt; letter-spacing: .32em; text-transform: uppercase;
+  color: #7fc9a0; margin-bottom: 10mm;
+}
+.part-title {
+  font-size: 30pt; line-height: 1.12; font-weight: 700;
+  color: #ffffff; margin: 0 0 8mm 0; border: 0; padding: 0;
+}
+.part-blurb {
+  font-size: 11pt; line-height: 1.6; color: #b9d8c6; max-width: 118mm;
+  text-align: left;
+}
+
+/* ── chapter opener ────────────────────────────────────────────────────── */
+.ch-open { margin-bottom: 9mm; border-bottom: 2.5px solid var(--green); padding-bottom: 5mm; }
+.ch-kicker {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.2pt; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--green-mid); margin-bottom: 2mm;
+}
+.ch-num {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 44pt; font-weight: 800; line-height: .9;
+  color: var(--green-pale); margin: 0 0 -8mm 0;
+}
+.ch-title {
+  font-size: 22pt; line-height: 1.18; font-weight: 700;
+  color: var(--green-dark); margin: 0; text-align: left;
+}
+.ch-blurb {
+  font-size: 10.6pt; color: var(--muted); font-style: italic;
+  margin: 4mm 0 0 0; text-align: left; max-width: 145mm;
+}
+
+h1, h2, h3, h4 { font-family: "Helvetica Neue", Arial, sans-serif; text-align: left; }
+
+h2 {
+  font-size: 13.6pt; color: var(--green-dark); font-weight: 700;
+  margin: 9mm 0 3mm 0; padding-bottom: 1.6mm;
+  border-bottom: 1px solid var(--rule);
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 11.4pt; color: var(--green); font-weight: 700;
+  margin: 6mm 0 2mm 0; page-break-after: avoid;
+}
+h4 {
+  font-size: 10.2pt; color: var(--body); font-weight: 700;
+  margin: 4.5mm 0 1.5mm 0; page-break-after: avoid;
+  font-style: italic;
+}
+
+p { margin: 0 0 3.1mm 0; orphans: 3; widows: 3; }
+p.lead { font-size: 11.2pt; color: var(--green-dark); line-height: 1.56; }
+
+ul, ol { margin: 0 0 3.4mm 0; padding-left: 6.5mm; }
+li { margin-bottom: 1.6mm; }
+ul.tight li { margin-bottom: .5mm; }
+
+dl { margin: 0 0 3.4mm 0; }
+dt { font-weight: 700; color: var(--green-dark); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.6pt; margin-top: 2.4mm; }
+dd { margin: 0 0 0 6mm; }
+
+blockquote {
+  margin: 4mm 0 4mm 4mm; padding: 0 0 0 5mm;
+  border-left: 3px solid var(--green-mid);
+  font-style: italic; color: var(--muted);
+}
+blockquote cite { display: block; font-style: normal; font-size: 9pt; margin-top: 2mm; color: var(--muted); }
+
+code, pre { font-family: "Consolas", "DejaVu Sans Mono", monospace; }
+p code, li code, td code, dd code {
+  font-size: 8.9pt; background: var(--green-pale); color: var(--green-dark);
+  padding: .4mm 1.1mm; border-radius: 2px;
+}
+
+.codeblock { margin: 4mm 0; page-break-inside: avoid; }
+.codecap {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.2pt;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  background: #f2f5f3; border: 1px solid var(--rule); border-bottom: 0;
+  padding: 1.6mm 3mm;
+}
+pre {
+  margin: 0; background: #f8faf9; border: 1px solid var(--rule);
+  border-left: 3px solid var(--green-mid);
+  padding: 3mm 3.5mm; font-size: 8.1pt; line-height: 1.44;
+  white-space: pre-wrap; word-wrap: break-word; color: #1e2b24;
+  text-align: left;
+}
+
+/* ── callouts ──────────────────────────────────────────────────────────── */
+.callout {
+  margin: 4mm 0; padding: 3.2mm 4mm; border-radius: 2px;
+  page-break-inside: avoid; font-size: 9.9pt; line-height: 1.55;
+}
+.co-title {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700;
+  font-size: 8.4pt; letter-spacing: .13em; text-transform: uppercase;
+  margin-bottom: 1.6mm;
+}
+.callout.why      { background: var(--green-pale); border-left: 3px solid var(--green-mid); }
+.callout.why .co-title { color: var(--green); }
+.callout.note     { background: var(--blue-pale);  border-left: 3px solid var(--blue); }
+.callout.note .co-title { color: var(--blue); }
+.callout.caution  { background: var(--red-pale);   border-left: 3px solid var(--red); }
+.callout.caution .co-title { color: var(--red); }
+.callout.result   { background: var(--amber-pale); border-left: 3px solid var(--amber); }
+.callout.result .co-title { color: var(--amber); }
+
+/* ── figures ───────────────────────────────────────────────────────────── */
+figure { margin: 5mm 0 6mm 0; page-break-inside: avoid; }
+figure img { display: block; width: 100%; border: 1px solid var(--rule); }
+figcaption {
+  font-size: 8.8pt; line-height: 1.48; color: var(--muted);
+  margin-top: 2mm; text-align: left;
+}
+.fignum {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700;
+  color: var(--green); font-size: 8.4pt; letter-spacing: .04em;
+}
+.figwhy {
+  font-size: 8.8pt; line-height: 1.5; color: var(--body);
+  background: #f6f9f7; border-left: 2px solid var(--rule);
+  padding: 2.2mm 3mm; margin-top: 2mm; text-align: left;
+}
+
+/* ── tables ────────────────────────────────────────────────────────────── */
+.tablewrap { margin: 4.5mm 0 5.5mm 0; page-break-inside: avoid; }
+.tabcap {
+  font-size: 8.8pt; color: var(--muted); margin-bottom: 2mm; text-align: left;
+}
+table { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+.tablewrap.small table { font-size: 7.9pt; }
+thead th {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.1pt;
+  text-transform: uppercase; letter-spacing: .07em; font-weight: 700;
+  color: var(--green-dark); border-bottom: 1.6px solid var(--green);
+  padding: 1.8mm 2mm; vertical-align: bottom;
+}
+tbody td { padding: 1.5mm 2mm; border-bottom: .6px solid var(--rule); vertical-align: top; }
+tbody tr:nth-child(even) { background: #fafcfb; }
+tbody tr.rule td { border-bottom: 1.4px solid var(--green-mid); padding: 0; height: 1mm; background: none; }
+.tabnote { font-size: 8.2pt; color: var(--muted); margin-top: 1.8mm; text-align: left; }
+
+/* ── KPI row ───────────────────────────────────────────────────────────── */
+.kpirow { display: flex; gap: 3mm; margin: 5mm 0; page-break-inside: avoid; }
+.kpi {
+  flex: 1; border: 1px solid var(--rule); border-top: 3px solid var(--green-mid);
+  padding: 3mm 3mm 3.4mm 3mm; text-align: center; background: #fbfdfc;
+}
+.kpi-v {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: 17pt;
+  font-weight: 800; color: var(--green-dark); line-height: 1.1;
+}
+.kpi-l {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8pt;
+  text-transform: uppercase; letter-spacing: .09em; color: var(--green);
+  margin-top: 1.4mm; font-weight: 700;
+}
+.kpi-s { font-size: 7.8pt; color: var(--muted); margin-top: .8mm; line-height: 1.35; }
+
+.pagebreak { page-break-after: always; }
+.keep { page-break-inside: avoid; }
+
+/* ── front matter ──────────────────────────────────────────────────────── */
+.cover {
+  page-break-after: always;
+  width: 100%; height: 255mm;
+  margin: 0;
+  padding: 26mm 18mm 18mm 18mm;
+  background: linear-gradient(160deg, #0f3d25 0%, #17553a 52%, #1f7048 100%);
+  color: #fff; display: flex; flex-direction: column; text-align: left;
+  overflow: hidden;
+}
+.cover-kicker {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.4pt;
+  letter-spacing: .34em; text-transform: uppercase; color: #8ed6ac;
+}
+.cover-title {
+  font-size: 33pt; line-height: 1.1; font-weight: 700; margin: 14mm 0 0 0;
+  color: #fff; text-align: left;
+}
+.cover-sub {
+  font-size: 13pt; line-height: 1.45; color: #b9dcc8; margin: 7mm 0 0 0;
+  font-style: italic; max-width: 128mm; text-align: left;
+}
+.cover-rule { height: 2px; background: #4caf7d; width: 44mm; margin: 11mm 0; }
+.cover-by {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 14pt; font-weight: 700; letter-spacing: .01em;
+  color: #ffffff; margin: 0 0 9mm 0;
+}
+.cover-by::first-letter { font-weight: 700; }
+.cover-meta { font-size: 10pt; line-height: 1.75; color: #d6ebe0; }
+.cover-meta b { color: #fff; }
+.cover-foot {
+  margin-top: auto; font-size: 9pt; color: #8ed6ac; border-top: 1px solid #2d8653;
+  padding-top: 4mm; line-height: 1.6;
+}
+
+.fm { page-break-before: always; }
+.fm h1 {
+  font-size: 19pt; color: var(--green-dark); border-bottom: 2.5px solid var(--green);
+  padding-bottom: 3mm; margin: 0 0 7mm 0;
+}
+
+/* ── table of contents ─────────────────────────────────────────────────── */
+.toc { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.6pt; }
+.toc-row { display: flex; align-items: baseline; margin-bottom: 1.5mm; }
+.toc-row .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-row .dots { flex: 1; border-bottom: 1px dotted #c3cec8; margin: 0 1.6mm 1.1mm 1.6mm; }
+.toc-row .pg { color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc-part {
+  margin: 6mm 0 2.6mm 0; font-size: 8.6pt; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--green-mid); font-weight: 700;
+}
+.toc-part .t { font-weight: 700; }
+.toc-chapter { font-weight: 700; color: var(--green-dark); margin-top: 2.6mm; }
+.toc-section { padding-left: 8mm; color: var(--muted); font-size: 9pt; }
+.toc-num { display: inline-block; width: 7mm; color: var(--green-mid); font-weight: 700; }
+
+.listing { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.9pt; }
+.listing .toc-row { margin-bottom: 1.1mm; }

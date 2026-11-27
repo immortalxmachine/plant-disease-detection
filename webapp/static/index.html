@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimodal Plant Disease Detection - Adhithyaa Paramasivam</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="brand" href="#top"><span class="leaf">🌿</span> <b>PlantDx</b> <span class="sub">multimodal</span></a>
+  <div class="navlinks">
+    <a href="#demo">Live demo</a>
+    <a href="#how">How it works</a>
+    <a href="#science">Environment</a>
+    <a href="#results">Results</a>
+    <a href="#data">Dataset</a>
+    <a href="#run">Run it</a>
+  </div>
+  <span class="navby">by <b>ADHITHYAA PARAMASIVAM</b></span>
+  <div id="engine-pill" class="pill loading" title="model status">
+    <span class="dot"></span><span id="engine-text">starting…</span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<header id="top" class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="kicker">CNN + MLP feature-level fusion · EfficientNet-B0</div>
+      <div class="author">
+        <div class="author-role">A project by</div>
+        <div class="author-name">ADHITHYAA PARAMASIVAM</div>
+      </div>
+      <h1>A leaf photo alone is only half the story.</h1>
+      <p class="lede">
+        Plant pathogens are <em>weather machines</em>. Late blight needs cool, saturated air.
+        Early blight needs heat. Two lesions can look nearly identical on a leaf and still be
+        different diseases — because the air around them was different.
+      </p>
+      <p class="lede">
+        This system reads <b>both</b>: a convolutional branch looks at the leaf, a small
+        MLP branch reads <b>temperature and humidity</b>, and the two feature vectors are fused
+        before classification across <b>9 disease classes</b> of tomato, potato and bell pepper.
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#demo">Try it live ↓</a>
+        <a class="btn ghost" href="#how">See the architecture</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="v" id="s-acc">—</div><div class="k">best validation accuracy</div></div>
+      <div class="stat"><div class="v" id="s-imgs">—</div><div class="k">leaf images</div></div>
+      <div class="stat"><div class="v" id="s-classes">9</div><div class="k">disease classes</div></div>
+      <div class="stat"><div class="v" id="s-params">—</div><div class="k">model parameters</div></div>
+    </div>
+  </div>
+
+  <div class="hero-flow">
+    <div class="flowcard">
+      <div class="flowicon">🖼️</div>
+      <b>Leaf image</b>
+      <span>224×224 RGB → EfficientNet-B0 → 512-d visual feature</span>
+    </div>
+    <div class="flowplus">+</div>
+    <div class="flowcard">
+      <div class="flowicon">🌡️</div>
+      <b>Environment</b>
+      <span>temperature &amp; humidity → MLP → 32-d ecological feature</span>
+    </div>
+    <div class="flowplus">→</div>
+    <div class="flowcard accent">
+      <div class="flowicon">🎯</div>
+      <b>Fused diagnosis</b>
+      <span>544-d joint vector → 9-way disease probability</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════ LIVE DEMO ══════════════════════════ -->
+<section id="demo" class="section">
+  <div class="secthead">
+    <span class="num">01</span>
+    <h2>Live demo — run the trained model right now</h2>
+    <p>Pick a leaf (or upload your own), dial in the weather, and hit diagnose. This calls the
+       actual <code>models/best_model.pth</code> checkpoint through the same forward pass as
+       <code>predict.py</code>. Nothing here is faked.</p>
+  </div>
+
+  <div class="demo-wrap">
+
+    <!-- ── step 1: image ───────────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-head"><span class="step">1</span> Choose a leaf</div>
+
+      <div class="chiprow" id="class-filter"></div>
+
+      <div class="gallery" id="gallery"></div>
+
+      <div class="uploadrow">
+        <label class="btn ghost small" for="upload">⬆ Upload your own leaf image</label>
+        <input type="file" id="upload" accept="image/*" hidden>
+        <button class="btn ghost small" id="btn-random">🎲 Random leaf</button>
+      </div>
+    </div>
+
+    <!-- ── step 2: environment ────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-head"><span class="step">2</span> Set the field conditions</div>
+
+      <div class="selected">
+        <div class="selected-img"><img id="sel-img" alt="selected leaf" src=""></div>
+        <div class="selected-meta">
+          <div class="lbl">Selected sample</div>
+          <div class="val" id="sel-name">— none yet —</div>
+          <div class="hint" id="sel-hint">Pick a thumbnail on the left, or upload an image.</div>
+        </div>
+      </div>
+
+      <div class="modeswitch">
+        <div class="modeswitch-label">Do you have sensor readings?</div>
+        <div class="seg">
+          <button class="segbtn on" id="mode-env" data-env="1">🌡️ Yes — use environment</button>
+          <button class="segbtn" id="mode-noenv" data-env="0">🖼️ No — image only</button>
+        </div>
+        <p class="tiny modenote" id="modenote">
+          The full multimodal path: your temperature and humidity go through the MLP branch
+          and are fused with the visual features.
+        </p>
+      </div>
+
+      <div id="envcontrols">
+      <div class="slider">
+        <div class="slider-top">
+          <label for="temp">🌡️ Temperature</label>
+          <output id="temp-out">24.0 °C</output>
+        </div>
+        <input type="range" id="temp" min="10" max="36" step="0.5" value="24">
+        <div class="ticks"><span>10 °C — cool</span><span>23 °C</span><span>36 °C — hot</span></div>
+      </div>
+
+      <div class="slider">
+        <div class="slider-top">
+          <label for="hum">💧 Relative humidity</label>
+          <output id="hum-out">70 %</output>
+        </div>
+        <input type="range" id="hum" min="30" max="100" step="1" value="70">
+        <div class="ticks"><span>30 % — dry</span><span>78 %</span><span>100 % — saturated</span></div>
+      </div>
+
+      <div class="presets">
+        <span class="presets-label">Weather presets</span>
+        <button class="preset" data-t="15" data-h="95">Cool &amp; saturated</button>
+        <button class="preset" data-t="23" data-h="90">Mild &amp; humid</button>
+        <button class="preset" data-t="29" data-h="88">Hot &amp; humid</button>
+        <button class="preset" data-t="26" data-h="45">Warm &amp; dry</button>
+      </div>
+      </div><!-- /#envcontrols -->
+
+      <button class="btn primary big" id="btn-predict" disabled>Diagnose</button>
+      <div class="runmeta" id="runmeta"></div>
+    </div>
+
+    <!-- ── step 3: result ─────────────────────────────────── -->
+    <div class="panel result-panel">
+      <div class="panel-head"><span class="step">3</span> Diagnosis</div>
+
+      <div id="result-empty" class="empty">
+        <div class="empty-icon">🔬</div>
+        <p>Results will appear here.</p>
+        <p class="tiny">Top-1 label, full probability distribution, and a comparison against
+           what the image says with the weather marginalised out.</p>
+      </div>
+
+      <div id="result-body" class="hidden">
+        <div class="verdict">
+          <div class="verdict-label" id="v-label">—</div>
+          <div class="verdict-pathogen" id="v-path">—</div>
+          <div class="verdict-conf">
+            <div class="ring"><svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+              <circle class="ring-fg" id="v-ring" cx="50" cy="50" r="42"></circle>
+            </svg><span id="v-conf">—</span></div>
+            <div class="verdict-note" id="v-note"></div>
+          </div>
+        </div>
+
+        <div class="bars" id="bars"></div>
+
+        <div class="ablation">
+          <div class="ablation-head">Where did the environment help?</div>
+          <p class="tiny">Grey = the same image evaluated across the entire plausible weather
+             plane (temperature and humidity averaged out — effectively "the leaf on its own").
+             Green = with <span id="ab-env">your reading</span> applied. The gap is the
+             environmental branch changing its mind.</p>
+          <div id="ablation-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── the money shot: environment sweep ─────────────────── -->
+  <div class="panel sweep-panel" id="sweep-panel">
+    <div class="panel-head"><span class="step">★</span> Decision map — the same leaf under every weather</div>
+    <p class="tiny">
+      The image is encoded <b>once</b>, then re-classified at 441 points across the temperature ×
+      humidity plane. Each cell is the winning class at that weather; opacity is confidence.
+      Flat, single-colour map ⇒ the visual evidence is decisive on its own. Patchwork ⇒ the
+      environment is doing real work. Your current reading is the ✛ marker.
+    </p>
+    <div class="sweep-wrap">
+      <canvas id="sweep" width="640" height="480"></canvas>
+      <div class="sweep-legend" id="sweep-legend"></div>
+    </div>
+    <div class="sweep-empty" id="sweep-empty">Run a diagnosis to build the decision map.</div>
+  </div>
+
+  <!-- ── live per-stage trace ──────────────────────────────── -->
+  <div class="panel trace-panel">
+    <div class="panel-head"><span class="step">▸</span> What just happened — stage by stage</div>
+    <p class="tiny">
+      The actual tensors from your last run, not an illustration. <b>Active</b> is the share of
+      units with a non-zero value after the ReLU — a network that fires everywhere has learned
+      nothing selective, so partial activation is what you want to see.
+    </p>
+    <div id="trace-empty" class="sweep-empty">Run a diagnosis to trace the forward pass.</div>
+    <div id="trace-body" class="hidden">
+      <div class="tracefeed" id="tracefeed"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ HOW IT WORKS ══════════════════════════ -->
+<section id="how" class="section alt">
+  <div class="secthead">
+    <span class="num">02</span>
+    <h2>How it works</h2>
+    <p>Two encoders, one fusion head. Everything below is read live from <code>config.py</code>
+       and <code>model.py</code>.</p>
+  </div>
+
+  <div class="archdiag">
+    <svg viewBox="0 0 980 430" role="img" aria-label="Model architecture">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="var(--edge)"/>
+        </marker>
+      </defs>
+
+      <!-- image branch -->
+      <rect class="nd img" x="30" y="30" width="200" height="66" rx="12"/>
+      <text class="nt" x="130" y="58">Leaf image</text>
+      <text class="ns" x="130" y="78">3 × 224 × 224</text>
+
+      <rect class="nd img" x="30" y="126" width="200" height="76" rx="12"/>
+      <text class="nt" x="130" y="154">EfficientNet-B0</text>
+      <text class="ns" x="130" y="174">ImageNet pretrained</text>
+      <text class="ns" x="130" y="191">1280-d pooled</text>
+
+      <rect class="nd img" x="30" y="232" width="200" height="86" rx="12"/>
+      <text class="nt" x="130" y="258">Projection head</text>
+      <text class="ns" x="130" y="277">Linear → BatchNorm</text>
+      <text class="ns" x="130" y="294">ReLU → Dropout 0.4</text>
+      <text class="ns" x="130" y="311">out: 512-d</text>
+
+      <!-- env branch -->
+      <rect class="nd env" x="750" y="30" width="200" height="66" rx="12"/>
+      <text class="nt" x="850" y="52">Temperature, Humidity</text>
+      <text class="ns" x="850" y="76">z-scored to 2 values</text>
+
+      <rect class="nd env" x="750" y="126" width="200" height="76" rx="12"/>
+      <text class="nt" x="850" y="154">MLP · Linear(2→64)</text>
+      <text class="ns" x="850" y="174">BatchNorm → ReLU → Drop</text>
+
+      <rect class="nd env" x="750" y="232" width="200" height="86" rx="12"/>
+      <text class="nt" x="850" y="262">Linear(64→32)</text>
+      <text class="ns" x="850" y="282">BatchNorm → ReLU</text>
+      <text class="ns" x="850" y="299">out: 32-d</text>
+
+      <!-- fusion -->
+      <rect class="nd fuse" x="360" y="232" width="260" height="86" rx="12"/>
+      <text class="nt" x="490" y="262">Concatenate</text>
+      <text class="ns" x="490" y="284">512 + 32 = 544-d</text>
+      <text class="ns" x="490" y="301">joint representation</text>
+
+      <rect class="nd head" x="360" y="352" width="260" height="60" rx="12"/>
+      <text class="nt" x="490" y="378">Fusion classifier</text>
+      <text class="ns" x="490" y="398">544 → 256 → 128 → 9 logits</text>
+
+      <!-- edges -->
+      <path class="ed" d="M130,96 L130,126" marker-end="url(#ar)"/>
+      <path class="ed" d="M130,202 L130,232" marker-end="url(#ar)"/>
+      <path class="ed" d="M850,96 L850,126" marker-end="url(#ar)"/>
+      <path class="ed" d="M850,202 L850,232" marker-end="url(#ar)"/>
+      <path class="ed" d="M230,275 L360,275" marker-end="url(#ar)"/>
+      <path class="ed" d="M750,275 L620,275" marker-end="url(#ar)"/>
+      <path class="ed" d="M490,318 L490,352" marker-end="url(#ar)"/>
+
+      <text class="cap img-c" x="130" y="18">VISION BRANCH</text>
+      <text class="cap env-c" x="850" y="18">ENVIRONMENT BRANCH</text>
+    </svg>
+  </div>
+
+  <!-- ── parameter budget ─────────────────────────────────────── -->
+  <div class="paramcard">
+    <h3>Where the parameters actually live</h3>
+    <p class="tiny">Read from the loaded checkpoint, not from the diagram. The proportions
+       are the point: the environmental branch is a rounding error in parameter count, yet
+       switching it off changes the diagnosis. Capacity and influence are not the same thing.</p>
+    <div class="parambar" id="parambar"></div>
+    <div class="paramlegend" id="paramlegend"></div>
+  </div>
+
+  <!-- ── per-layer configuration ──────────────────────────────── -->
+  <div class="layercard">
+    <div class="layerhead">
+      <h3>Per-layer configuration</h3>
+      <div class="layerfilter" id="layerfilter"></div>
+    </div>
+    <p class="tiny">Every stage of the network with its output tensor shape and parameter
+       count, measured by running a batch through the real model with forward hooks — so this
+       table cannot drift out of sync with <code>model.py</code>. EfficientNet-B0 is shown per
+       feature stage rather than per convolution; it has hundreds of the latter.</p>
+    <p class="tiny" id="layercount"></p>
+    <div class="tablewrap">
+      <table class="layertable" id="layertable"></table>
+    </div>
+  </div>
+
+  <div class="cards3">
+    <div class="card">
+      <h3>Why fuse at the feature level?</h3>
+      <p>Late fusion (averaging two classifiers' outputs) can't learn interactions —
+         it can only vote. Concatenating the 512-d visual vector with the 32-d environmental
+         vector lets the head learn conditional rules like
+         <em>"this lesion texture + saturated cool air ⇒ late blight"</em>, which neither
+         branch could express alone.</p>
+    </div>
+    <div class="card">
+      <h3>Two-phase training</h3>
+      <p><b>Phase 1</b> freezes the ImageNet backbone and trains only the projection, env branch
+         and fusion head, so random-initialised layers don't wreck pretrained features.
+         <b>Phase 2</b> unfreezes everything with a discriminative learning rate — the backbone
+         at LR/10 — plus cosine decay and early stopping.</p>
+    </div>
+    <div class="card">
+      <h3>Handling scale mismatch</h3>
+      <p>A 2-dimensional input can easily be drowned out by a 512-dimensional one. The env branch
+         widens 2 → 64 → 32 with BatchNorm at each step so its activations arrive at the fusion
+         point on a comparable scale to the projected image features.</p>
+    </div>
+  </div>
+
+  <div class="hyper" id="hyper"></div>
+</section>
+
+<!-- ══════════════════════════ ENVIRONMENT SCIENCE ══════════════════════════ -->
+<section id="science" class="section">
+  <div class="secthead">
+    <span class="num">03</span>
+    <h2>The environmental signal</h2>
+    <p>Each class is assigned temperature and humidity sampled from a Gaussian whose mean and
+       spread come from published plant-pathology literature — <code>std = range width / 4</code>,
+       so ~95% of samples land inside the documented biological range.</p>
+  </div>
+
+  <div class="envplot-wrap">
+    <div class="envplot">
+      <canvas id="envcanvas" width="720" height="560"></canvas>
+    </div>
+    <div class="envlegend" id="envlegend"></div>
+  </div>
+
+  <div class="tablewrap">
+    <table class="envtable" id="envtable"></table>
+  </div>
+
+  <div class="callout warn">
+    <b>Stated honestly:</b> the environmental values are <b>synthetic</b>, sampled from
+    literature-documented distributions rather than measured beside each leaf. That is the
+    central limitation of this work — the model learns the relationship the literature asserts,
+    and a field deployment would need co-recorded sensor data to validate it. The pipeline,
+    fusion architecture and inference path are all built to accept real sensor readings unchanged.
+  </div>
+
+  <div class="callout warn">
+    <b>And the consequence you can see in the demo:</b> because each class's weather was drawn
+    from a distribution chosen <i>from that class's label</i>, the environmental input carries
+    some of the answer with it. The network learns to lean on it. Set a late-blight leaf to hot,
+    dry conditions in the demo above and watch the diagnosis move — that sensitivity is the
+    fusion working as designed, but it is also a warning that part of the reported accuracy comes
+    from a signal that would be far noisier if it were measured in a real field. The
+    <b>image-only</b> mode in the demo exists precisely so this can be inspected rather than
+    glossed over.
+  </div>
+
+  <div class="cites">
+    <h3>Sources behind the ranges</h3>
+    <ol>
+      <li><b>Early blight</b> (<i>Alternaria solani</i>) — Attri, K. et al. (2024),
+        <i>International Journal of Economic Plants</i> 11(3), 290–295.
+        Peak spore germination at 30 °C; conidial germination requires RH ≥ 90%.</li>
+      <li><b>Late blight</b> (<i>Phytophthora infestans</i>) — Singh, R. et al. (2025),
+        <i>Indian Phytopathology</i> 78, 365–371. Humidity correlates with severity at
+        r = 0.703; infection favoured at RH &gt; 90% and 15–26 °C.</li>
+      <li><b>Tomato leaf mold</b> (<i>Passalora fulva</i>) — AHDB Horticulture best-practice
+        guide; PNW Pest Management Handbooks. Epidemics at 22–24 °C with RH &gt; 85%.</li>
+      <li><b>Pepper bacterial spot</b> (<i>Xanthomonas campestris</i> pv. <i>vesicatoria</i>) —
+        Kim, H.J. et al. (2014), <i>PLOS ONE</i>; Bhatt, N. et al. (2007),
+        <i>J. Bacteriology</i>. Optimal 24–30 °C with high relative humidity.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════════════ RESULTS ══════════════════════════ -->
+<section id="results" class="section alt">
+  <div class="secthead">
+    <span class="num">04</span>
+    <h2>Results</h2>
+    <p>Everything below is loaded from the actual training log, checkpoint metadata and the
+       saved evaluation artefacts in <code>results/</code>.</p>
+  </div>
+
+  <div class="scorerow" id="scorerow"></div>
+
+  <div class="curve-card">
+    <h3>Validation accuracy over 30 epochs</h3>
+    <canvas id="curve" width="920" height="300"></canvas>
+    <div class="curve-legend">
+      <span><i class="sw a"></i> validation accuracy</span>
+      <span><i class="sw b"></i> training accuracy</span>
+      <span><i class="sw c"></i> best epoch</span>
+    </div>
+  </div>
+
+  <div class="compare">
+    <h3>Multimodal vs. image-only baseline</h3>
+    <p class="tiny">An image-only EfficientNet-B0 was trained under the same protocol as an
+       ablation, so the contribution of the environmental branch is measurable rather than
+       asserted. Both models are near the ceiling of this dataset — the honest read is that the
+       environment branch adds a small but consistent margin, and matters most on the
+       visually-confusable blight pairs.</p>
+    <div class="comparebars" id="comparebars"></div>
+  </div>
+
+  <h3 class="figs-title">Evaluation figures</h3>
+  <div class="figgrid" id="fig-results"></div>
+
+  <h3 class="figs-title">Image-only baseline</h3>
+  <div class="figgrid" id="fig-baseline"></div>
+</section>
+
+<!-- ══════════════════════════ DATASET ══════════════════════════ -->
+<section id="data" class="section">
+  <div class="secthead">
+    <span class="num">05</span>
+    <h2>The dataset</h2>
+    <p>Leaf photographs from the <b>PlantifyDr</b> corpus (Kaggle: <code>lavaman151/plantifydr-dataset</code>)
+       — nine classes across three solanaceous crops, split 70 / 15 / 15 with a fixed seed.</p>
+  </div>
+
+  <div class="classgrid" id="classgrid"></div>
+
+  <h3 class="figs-title">Dataset &amp; generator audit</h3>
+  <div class="figgrid" id="fig-dataset"></div>
+
+  <h3 class="figs-title">System diagrams</h3>
+  <div class="figgrid" id="fig-arch"></div>
+</section>
+
+<!-- ══════════════════════════ RUN IT ══════════════════════════ -->
+<section id="run" class="section alt">
+  <div class="secthead">
+    <span class="num">06</span>
+    <h2>Running the project yourself</h2>
+  </div>
+
+  <div class="cards3">
+    <div class="card">
+      <h3>This demo</h3>
+      <p>Double-click <code>START_DEMO.bat</code> in the project root. It uses the existing
+         <code>venv</code>, starts a standard-library HTTP server on port 7860 and opens your
+         browser. No extra packages are installed.</p>
+    </div>
+    <div class="card">
+      <h3>Full pipeline</h3>
+      <p>
+        <code>python dataset_generator.py</code> — build <code>data/dataset.csv</code><br>
+        <code>python train.py</code> — two-phase training<br>
+        <code>python evaluate.py</code> — metrics and figures<br>
+        <code>python predict.py --image … --temperature … --humidity …</code>
+      </p>
+    </div>
+    <div class="card">
+      <h3>Where things live</h3>
+      <p><code>config.py</code> hyperparameters and env ranges ·
+         <code>model.py</code> the three modules ·
+         <code>dataloader.py</code> Dataset and transforms ·
+         <code>models/best_model.pth</code> the trained checkpoint ·
+         <code>results/</code> evaluation artefacts.</p>
+    </div>
+  </div>
+
+  <div class="cards3">
+    <div class="card">
+      <h3>Limitations</h3>
+      <p>Synthetic environmental data · PlantifyDr images are lab-captured on uniform
+         backgrounds and do not reflect field clutter · nine classes across three crops only ·
+         accuracy this high partly reflects how clean the corpus is.</p>
+    </div>
+    <div class="card">
+      <h3>Next steps</h3>
+      <p>Co-recorded field sensor data · soil moisture, rainfall and time-series weather ·
+         cross-modal attention instead of concatenation · a ViT backbone ·
+         Grad-CAM overlays for explainability.</p>
+    </div>
+    <div class="card">
+      <h3>Reproducibility</h3>
+      <p>Seed 42 throughout · fixed split ratios · checkpoint selected on best validation
+         accuracy · the exact same transform is used at train, eval and inference time.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div>🌿 <b>Multimodal Plant Disease Detection</b> — EfficientNet-B0 + environmental MLP fusion</div>
+  <div class="footby">A project by <b>ADHITHYAA PARAMASIVAM</b></div>
+  <div class="tiny">Leaf imagery from the PlantifyDr dataset · environmental values are synthetic, sampled from published plant-pathology literature</div>
+  <div class="tiny" id="footmeta"></div>
+</footer>
+
+<div id="lightbox" class="lightbox hidden"><img id="lb-img" src="" alt=""><div id="lb-cap"></div></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+==============================================================
+  BASELINE CNN (IMAGE ONLY) -- RESULTS
+  Dataset  : data/raw_images  (9 classes)
+  Model    : EfficientNet-B0 -> projection(512) -> classifier
+  Compare  : CNN + Environmental Features (main model)
+==============================================================
+  Overall Accuracy    : 99.09%
+
+  Macro   Precision   : 0.9911
+  Macro   Recall      : 0.9912
+  Macro   F1          : 0.9912
+
+  Weighted Precision  : 0.9909
+  Weighted Recall     : 0.9909
+  Weighted F1         : 0.9909
+
+Per-Class Breakdown:
+                               precision    recall  f1-score   support
+
+Pepper,_bell___Bacterial_spot     0.9810    0.9942    0.9875       518
+       Pepper,_bell___healthy     0.9917    0.9983    0.9950       602
+        Potato___Early_blight     0.9905    0.9868    0.9887       530
+         Potato___Late_blight     0.9904    0.9792    0.9848       528
+             Potato___healthy     1.0000    1.0000    1.0000       365
+        Tomato___Early_blight     0.9829    0.9923    0.9876       521
+         Tomato___Late_blight     0.9907    0.9831    0.9869       649
+           Tomato___Leaf_Mold     0.9980    0.9902    0.9941       508
+             Tomato___healthy     0.9951    0.9967    0.9959       608
+
+                     accuracy                         0.9909      4829
+                    macro avg     0.9911    0.9912    0.9912      4829
+                 weighted avg     0.9909    0.9909    0.9909      4829
+
+==============================================================
+  Delta-metrics vs main model (fill in after running main model):
+    Delta Accuracy  = main_acc  - baseline_acc
+    Delta Macro F1  = main_f1   - baseline_f1
+    Delta Precision = main_prec - baseline_prec
+    Delta Recall    = main_rec  - baseline_rec
+==============================================================
